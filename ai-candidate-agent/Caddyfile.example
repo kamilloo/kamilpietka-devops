@@ -1,0 +1,7 @@
+ai-candidate-agent.kamilpietka.dev {
+    reverse_proxy ai-candidate-agent:8000 {
+        transport http {
+            response_header_timeout 75s
+        }
+    }
+}

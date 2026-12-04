@@ -1,5 +1,9 @@
 # Deployment
 
+The [AI Candidate Agent runbook](ai-candidate-agent.md) covers the separate
+Compose project and owner-authorized M6 activation. The commands below manage
+the existing stack.
+
 ## Server location
 
 Recommended deployment directory:

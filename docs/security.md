@@ -1,5 +1,8 @@
 # Security
 
+The [AI Candidate Agent runbook](ai-candidate-agent.md) covers its private
+profile, environment and SQLite storage, along with transcript and backup retention.
+
 ## Public ports
 
 The expected host exposure is:

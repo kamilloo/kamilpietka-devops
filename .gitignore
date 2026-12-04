@@ -3,3 +3,19 @@ vouchers-api.env
 *.log
 .DS_Store
 .idea/
+
+# Keep the candidate-agent directory limited to infrastructure templates.
+/ai-candidate-agent/*
+!/ai-candidate-agent/.env.example
+!/ai-candidate-agent/compose.yml
+!/ai-candidate-agent/Caddyfile.example
+
+# Candidate data and SQLite sidecars must stay outside the checkout.
+candidate.yaml
+candidate.yml
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*

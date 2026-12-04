@@ -1,0 +1,50 @@
+name: ai-candidate-agent
+
+services:
+  agent:
+    image: ${ACA_IMAGE:?Set ACA_IMAGE to an approved release image reference}
+    pull_policy: never
+    user: "${ACA_UID:?Set ACA_UID to the verified non-root image UID}:${ACA_GID:?Set ACA_GID to the verified non-root image GID}"
+    restart: unless-stopped
+    env_file:
+      - path: /opt/ai-candidate-agent/private/.env
+        required: true
+        format: raw
+    environment:
+      ACA_DATABASE_PATH: /app/data/agent.db
+      ACA_PROFILE_PATH: /app/private/candidate.yaml
+      WEB_CONCURRENCY: "1"
+    expose:
+      - "8000"
+    volumes:
+      - type: bind
+        source: /opt/ai-candidate-agent/data
+        target: /app/data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /opt/ai-candidate-agent/private/candidate.yaml
+        target: /app/private/candidate.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      proxy:
+        aliases:
+          - ai-candidate-agent
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  proxy:
+    external: true
+    name: ${ACA_PROXY_NETWORK:?Set ACA_PROXY_NETWORK to the verified Caddy Docker network}
