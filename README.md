@@ -19,6 +19,12 @@ The VPS currently serves:
 
 The three Moja Biblioteka hostnames do **not** redirect between each other. Caddy serves all of them from the same `/srv/mojabiblioteka` directory.
 
+## Prepared infrastructure
+
+AI Candidate Agent has a standalone Compose project and a staged Caddy route for
+`ai-candidate-agent.kamilpietka.dev`. See the [M6 owner runbook](docs/ai-candidate-agent.md)
+for release prerequisites and activation.
+
 ## Deployment case study
 
 [Read the production deployment case study](docs/production-case-study.md) — architecture, migration decisions, legacy build troubleshooting, Docker isolation, and observed validation.
