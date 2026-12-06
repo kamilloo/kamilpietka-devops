@@ -16,7 +16,9 @@ services:
       - vouchers-frontend
       - vouchers-nginx
     networks:
-      - web
+      web:
+      aca_reviewer:
+        ipv4_address: 172.30.114.2
 
   vouchers-frontend:
     image: ${VOUCHERS_FRONTEND_IMAGE}
@@ -94,6 +96,9 @@ networks:
   web:
   backend:
     internal: true
+  aca_reviewer:
+    external: true
+    name: aca-reviewer
 
 volumes:
   caddy_data:

@@ -1,5 +1,8 @@
 ai-candidate-agent.kamilpietka.dev {
+    header Strict-Transport-Security "max-age=31536000"
     reverse_proxy ai-candidate-agent:8000 {
+        header_up -Forwarded
+        header_up -X-Forwarded-*
         transport http {
             response_header_timeout 75s
         }

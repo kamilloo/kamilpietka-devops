@@ -5,7 +5,11 @@ services:
     image: ${ACA_IMAGE:?Set ACA_IMAGE to an approved release image reference}
     pull_policy: never
     user: "${ACA_UID:?Set ACA_UID to the verified non-root image UID}:${ACA_GID:?Set ACA_GID to the verified non-root image GID}"
-    restart: unless-stopped
+    restart: "no"
+    stop_grace_period: 80s
+    read_only: true
+    tmpfs:
+      - /tmp
     env_file:
       - path: /opt/ai-candidate-agent/private/.env
         required: true
@@ -13,7 +17,6 @@ services:
     environment:
       ACA_DATABASE_PATH: /app/data/agent.db
       ACA_PROFILE_PATH: /app/private/candidate.yaml
-      WEB_CONCURRENCY: "1"
     expose:
       - "8000"
     volumes:
